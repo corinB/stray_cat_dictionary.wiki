@@ -1,7 +1,8 @@
 # DB Table Code
 
-// pseudo-code 
+// pseudo-code
 
+```pseudo
 Table user_t{
   indexes bigint [pk, increment]
   nick varchar [unique]
@@ -12,13 +13,13 @@ Table user_cat{
   indexes bigint [pk, increment]
   name varchar [not null]
   user_idx bigint //키우는 사람
-  text varchar  //기타 특징 설명
+  text varchar //기타 특징 설명
 }
 
 Table street_cat{
   indexes bigint [pk, increment]
   name varchar [not null]
-  user_idx bigint//발견한 사람
+  user_idx bigint //발견한 사람
   text varchar //기타 특징 설명
 }
 
@@ -61,20 +62,17 @@ Table peed_comment{ //댓글
   text varchar
 }
 
-Table lost_cat{ //분실묘 
+Table lost_cat{ //분실묘
   indexes bigint [pk, increment]
   user_cat_idx bigint
-  loc varchar 
+  loc varchar
   text varchar
 }
-
-
-
 
 Ref: user_t.indexes < user_cat.user_idx [delete: cascade]
 Ref: user_t.indexes < street_cat.user_idx
 Ref: user_cat.indexes < cat_breed.indexes [delete: cascade]
-Ref: street_cat.indexes < cat_breed.indexes 
+Ref: street_cat.indexes < cat_breed.indexes
 Ref: user_t.indexes < peed_t.user_idx [delete: cascade]
 Ref: peed_t.indexes < peed_cat.peed_idx
 Ref: street_cat.indexes < peed_cat.street_cat_idx [delete: cascade]
@@ -84,4 +82,3 @@ Ref: user_t.indexes < peed_ike.user_idx
 Ref: peed_t.indexes < peed_ike.peed_idx [delete: cascade]
 Ref: user_t.indexes < peed_comment.user_idx [delete: cascade]
 Ref: peed_t.indexes < peed_comment.peed_idx [delete: cascade]
-
